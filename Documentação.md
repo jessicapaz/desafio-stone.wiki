@@ -1,5 +1,5 @@
 ## Health Check
-Returns the health of the service.
+Retorna uma mensagem bem-sucedida se a API estiver funcionando. 
 
 **Request:**
 
