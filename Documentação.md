@@ -41,7 +41,7 @@ password   | string | sim         | Senha do usuário.
 
 ```json 
 Content-Type application/json
-200 OK
+201 Created
 {
   "message": "User created",
   "id": 1,
