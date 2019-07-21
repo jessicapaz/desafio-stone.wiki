@@ -175,3 +175,52 @@ Content-Type application/json
   ],
 }
 ```
+
+### Listar Notas Fiscais
+
+**Request:**
+
+`GET` `/invoices`
+
+**Query String Parameters:**
+
+Nome            | Descrição
+----------------|------------
+reference_month | Mês de referência. Opções: 1 à 12.
+reference_year  | Ano de referência.
+document        | Documento (CPF ou CNPJ).
+limit           | Limite. Define quantas notas serão listadas. Se o parâmetro não for passado o valor padrão é 10.
+offset          | Define quantas linhas devem ser puladas. Se o parâmetro não for passado o valor padrão é 0.
+
+**Exemplo:**
+
+`GET` `/invoices?document=03245665454&limit=2`
+
+**Response bem-sucedida:**
+
+```json 
+Content-Type application/json
+201 Created
+[
+  {
+    "id": 108,
+    "reference_month": 3,
+    "reference_year": 2017,
+    "document": "03245665454",
+    "description": "Some notes",
+    "amount": 38.89,
+    "is_active": 1,
+    "created_at": "2019-07-20T16:08:15.68717Z"
+  },
+  {
+    "id": 115,
+    "reference_month": 6,
+    "reference_year": 2017,
+    "document": "03245665454",
+    "description": "Some notes",
+    "amount": 89.89,
+    "is_active": 1,
+    "created_at": "2019-07-20T16:08:15.68717Z"
+  }
+]
+```
