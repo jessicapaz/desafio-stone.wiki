@@ -61,3 +61,48 @@ Content-Type application/json
   ],
 }
 ```
+
+## Login
+Retorna uma mensagem bem-sucedida e um token para autenticação se o email e a senha estiverem corretos.
+
+**Request:**
+
+`POST` `/login`
+
+**Parâmetros:**
+
+Nome       | Tipo   | Obrigatório | Descrição
+-----------|--------|-------------|------------
+email      | string | sim         | Email do usuário.
+password   | string | sim         | Senha do usuário.
+
+**Exemplo:**
+
+```json
+{
+  "email": "myname@mail.com",
+  "password": "secret123"
+}
+```
+
+**Response bem-sucedida:**
+
+```json 
+Content-Type application/json
+200 OK
+{
+  "message": "Success",
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImdAbWFpbC5jb20iLCJleHAiOjE1NjM5ODM3NzJ9.0ZaBc43VjwPFw399O6pQli9ZlkXHLK0J_G7xdOQbwoE"
+}
+```
+
+**Response com erros:**
+
+```json 
+Content-Type application/json
+401 Unauthorized 
+{
+  "message": "Unauthorized"
+}
+```
+
