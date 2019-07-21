@@ -31,6 +31,7 @@ password   | string | sim         | Senha do usuário.
 **Exemplo:**
 
 ```json
+Content-Type application/json
 {
   "email": "myname@mail.com",
   "password": "secret123"
@@ -79,6 +80,7 @@ password   | string | sim         | Senha do usuário.
 **Exemplo:**
 
 ```json
+Content-Type application/json
 {
   "email": "myname@mail.com",
   "password": "secret123"
@@ -106,3 +108,70 @@ Content-Type application/json
 }
 ```
 
+## Invoice
+
+**Obs:** Nesse endpoint a autenticação é obrigatória, portanto o token deve ser incluído no cabeçalho HTTP de autorização. O token deve ser prefixado pela string "Bearer", com espaços em branco separando as duas strings. 
+
+**Exemplo:**
+
+`Authorization: Bearer 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b`
+
+### Criar Nota Fiscal
+
+**Request:**
+
+`POST` `/invoices`
+
+**Parâmetros:**
+
+Nome            | Tipo   | Obrigatório | Descrição
+----------------|--------|-------------|------------
+reference_month | int    | sim         | Mês de referência. Opções: 1 à 12
+reference_year  | int    | sim         | Ano de referência.
+document        | string | sim         | Documento (CPF ou CNPJ).
+description     | string | sim         | Descrição.
+amount          | float  | sim         | Montante. Aceita até duas casas decimais.
+
+**Exemplo:**
+
+```json
+Content-Type application/json
+Authorization Bearer cadebd9622c70b883e952683d277a12ffc50d856
+{
+  "reference_month": 3,
+  "reference_year": 2017,
+  "document": "03245665454",
+  "description": "Some notes",
+  "amount": 38.89
+}
+```
+
+**Response bem-sucedida:**
+
+```json 
+Content-Type application/json
+201 Created
+{
+  "id": 108,
+  "reference_month": 3,
+  "reference_year": 2017,
+  "document": "03245665454",
+  "description": "Some notes",
+  "amount": 38.89,
+  "is_active": 1,
+  "created_at": "2019-07-20T16:08:15.68717Z"
+}
+```
+
+**Response com erros:**
+
+```json 
+Content-Type application/json
+400 Bad Request
+{
+  "errors": [
+    "ReferenceMonth: must be less than or equal to 12",
+    "Description: is required"
+  ],
+}
+```
