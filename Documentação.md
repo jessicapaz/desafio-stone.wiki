@@ -201,7 +201,7 @@ sort            | Ordenação. Define por quais campos a lista deve ser ordenada
 
 ```json 
 Content-Type application/json
-201 Created
+200 OK
 [
   {
     "id": 115,
@@ -224,4 +224,141 @@ Content-Type application/json
     "created_at": "2019-07-20T16:08:15.68717Z"
   }
 ]
+```
+
+### Alterar Nota Fiscal
+
+**Request:**
+
+`PUT` `/invoices/:id`
+
+**Exemplo:**
+
+```json
+Content-Type application/json
+Authorization Bearer cadebd9622c70b883e952683d277a12ffc50d856
+{
+  "reference_month": 3,
+  "reference_year": 2019,
+  "document": "03245665454",
+  "description": "Some notes",
+  "amount": 38.89
+}
+```
+
+**Response bem-sucedida:**
+
+```json 
+Content-Type application/json
+200 OK
+{
+  "id": 108,
+  "reference_month": 3,
+  "reference_year": 2019,
+  "document": "03245665454",
+  "description": "Some notes",
+  "amount": 38.89,
+  "is_active": 1,
+  "created_at": "2019-07-20T16:08:15.68717Z"
+}
+```
+
+**Response com erros:**
+
+```json 
+Content-Type application/json
+400 Bad Request
+{
+  "errors": [
+    "ReferenceMonth: must be less than or equal to 12",
+    "Description: is required"
+  ],
+}
+```
+
+### Alterar Parcialmente Nota Fiscal
+
+**Request:**
+
+`PATCH` `/invoices/:id`
+
+**Exemplo:**
+
+```json
+Content-Type application/json
+Authorization Bearer cadebd9622c70b883e952683d277a12ffc50d856
+{
+  
+  "document": "03245898789"
+}
+```
+
+**Response bem-sucedida:**
+
+```json 
+Content-Type application/json
+200 OK
+{
+  "id": 108,
+  "reference_month": 3,
+  "reference_year": 2019,
+  "document": "03245898789",
+  "description": "Some notes",
+  "amount": 38.89,
+  "is_active": 1,
+  "created_at": "2019-07-20T16:08:15.68717Z"
+}
+```
+
+### Buscar Nota Fiscal
+
+**Request:**
+
+`GET` `/invoices/:id`
+
+**Exemplo:**
+
+**Response bem-sucedida:**
+
+```json 
+Content-Type application/json
+200 OK
+{
+  "id": 108,
+  "reference_month": 3,
+  "reference_year": 2019,
+  "document": "03245898789",
+  "description": "Some notes",
+  "amount": 38.89,
+  "is_active": 1,
+  "created_at": "2019-07-20T16:08:15.68717Z"
+}
+```
+
+### Desativar Nota Fiscal
+
+Retorna a nota fiscal com o campo `is_active` igual a zero (desativado).
+
+**Request:**
+
+`DELETE` `/invoices/:id`
+
+**Exemplo:**
+
+**Response bem-sucedida:**
+
+```json 
+Content-Type application/json
+200 OK
+{
+  "id": 108,
+  "reference_month": 3,
+  "reference_year": 2019,
+  "document": "03245898789",
+  "description": "Some notes",
+  "amount": 38.89,
+  "is_active": 0,
+  "created_at": "2019-07-20T16:08:15.68717Z",
+  "deactivated_at": "2019-07-22T12:23:35.334259Z"
+}
 ```
