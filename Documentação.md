@@ -191,10 +191,11 @@ reference_year  | Ano de referência.
 document        | Documento (CPF ou CNPJ).
 limit           | Limite. Define quantas notas serão listadas. Se o parâmetro não for passado o valor padrão é 10.
 offset          | Define quantas linhas devem ser puladas. Se o parâmetro não for passado o valor padrão é 0.
+sort            | Ordenação. Define por quais campos a lista deve ser ordenada. Opções: `document`, `reference_month` e `reference_year` (ou combinações entre). Pode ser ordenada de maneira crescente (asc) ou decrescente (desc).
 
 **Exemplo:**
 
-`GET` `/invoices?document=03245665454&limit=2`
+`GET` `/invoices?document=03245665454&limit=2&sort=reference_month desc`
 
 **Response bem-sucedida:**
 
@@ -203,8 +204,8 @@ Content-Type application/json
 201 Created
 [
   {
-    "id": 108,
-    "reference_month": 3,
+    "id": 115,
+    "reference_month": 6,
     "reference_year": 2017,
     "document": "03245665454",
     "description": "Some notes",
@@ -213,8 +214,8 @@ Content-Type application/json
     "created_at": "2019-07-20T16:08:15.68717Z"
   },
   {
-    "id": 115,
-    "reference_month": 6,
+    "id": 108,
+    "reference_month": 3,
     "reference_year": 2017,
     "document": "03245665454",
     "description": "Some notes",
