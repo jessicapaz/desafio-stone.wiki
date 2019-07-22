@@ -110,7 +110,7 @@ Content-Type application/json
 
 ## Invoice
 
-**Obs:** Nesse endpoint a autenticação é obrigatória, portanto o token deve ser incluído no cabeçalho HTTP de autorização. O token deve ser prefixado pela string "Bearer", com espaços em branco separando as duas strings. 
+**Obs:** Nesse endpoint a autenticação é obrigatória, portanto o token deve ser incluído no header da requisição. O token deve ser prefixado pela string "Bearer", com espaços em branco separando as duas strings. 
 
 **Exemplo:**
 
